@@ -19,6 +19,9 @@ jobs:
           python-version: '3.12'
       - name: Run renewal
         run: python renew.py
+        env:
+          CB_SERVER_ID: ${{ secrets.CB_SERVER_ID }}
+          CB_EMAIL: ${{ secrets.CB_EMAIL }}
       - name: Keep only last run
         if: always()
         run: |

@@ -9,7 +9,6 @@ BASE = "https://coalbyte.com"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:160.0) Gecko/20100101 Firefox/160.0"
 SERVER_ID = os.environ.get("CB_SERVER_ID", "00ee67b1")
 EMAIL = os.environ.get("CB_EMAIL", "camera4fun@gmail.com")
-SERVER_TYPE = os.environ.get("CB_SERVER_TYPE", "generic")
 RETRIES = 3
 RETRY_WAIT = 20
 
@@ -41,7 +40,7 @@ def main():
     except Exception as ex:
         print("maintenance check failed: " + str(ex))
 
-    payload = {"serverId": SERVER_ID, "email": EMAIL, "serverType": SERVER_TYPE}
+    payload = {"serverId": SERVER_ID, "email": EMAIL}
     last = ""
     for attempt in range(1, RETRIES + 1):
         try:
