@@ -12,7 +12,7 @@ GitHub Actions 每 3 天自动续期 CoalByte 免费服务器。
 
 | Secret 名 | 值 | 说明 |
 |---|---|---|
-| `CB_SERVER_ID` | coalbyte.com/en/dashboard/server?id= | 等号后面的8位值 
+| `CB_SERVER_ID` | 地址栏coalbyte.com/en/dashboard/server?id= | 等号后面的8位值 
 | `CB_EMAIL` | 注册邮箱 | 注册 CoalByte 用的邮箱 |
 | `TG_BOT_TOKEN` | Telegram Bot Token | `@BotFather` 创建机器人获取 |
 | `TG_CHAT_ID` | 接收通知的 Chat ID | 用户或群组的 chat id |
