@@ -12,18 +12,22 @@ permissions:
 jobs:
   renew:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - name: Run renewal
-        run: python renew.py
         env:
           CB_SERVER_ID: ${{ secrets.CB_SERVER_ID }}
           CB_EMAIL: ${{ secrets.CB_EMAIL }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python renew.py
+
       - name: Keep only last run
         if: always()
         run: |
