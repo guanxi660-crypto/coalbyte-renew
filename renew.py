@@ -18,8 +18,8 @@ from urllib.parse import quote
 BASE = "https://coalbyte.com"
 PAGE_PATH = "/en/dashboard/server"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0"
-SERVER_ID = os.environ.get("CB_SERVER_ID", "00ee67b1")
-EMAIL = os.environ.get("CB_EMAIL", "camera4fun@gmail.com")
+SERVER_ID = os.environ.get("CB_SERVER_ID", "")
+EMAIL = os.environ.get("CB_EMAIL", "")
 SB_URL = os.environ.get("CB_SUPABASE_URL", "")
 SB_KEY = os.environ.get("CB_SUPABASE_KEY", "")
 RENEWAL_DAYS = int(os.environ.get("CB_RENEWAL_DAYS", "5"))
@@ -105,6 +105,9 @@ def fetch_row(sb_url, key):
 
 
 def main():
+    if not SERVER_ID or not EMAIL:
+        print("FAILED CB_SERVER_ID / CB_EMAIL not set")
+        return 1
     sb_url, key = discover_supabase()
     if not sb_url or not key:
         print("FAILED cannot discover supabase endpoint")
